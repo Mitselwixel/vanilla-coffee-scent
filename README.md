@@ -1,17 +1,24 @@
-# Luxury Vanilla Coffee Room Scent Recipe
+# vanilla-coffee-scent
 
-Entry for the make.fun bounty "Luxury Vanilla Coffee Room Scent Recipe"
-(slug `u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557`).
+[![make.fun](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
+[![rank](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/Mitselwixel/vanilla-coffee-scent/rank.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/leaderboard)
+[![reward](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/Mitselwixel/vanilla-coffee-scent/reward.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
 
-`main.py` (Python standard library only, offline, deterministic) writes a
-short English recipe for a vanilla-coffee room scent — a simmer pot made
-only from ordinary kitchen ingredients — to `/output/entry.txt`
-(1-800 characters, UTF-8). If `/output` is not writable, it falls back to
-`./output/entry.txt`.
+A tiny Python program that writes a short English recipe for a luxury
+vanilla-coffee room scent — a simmer pot made only from ordinary kitchen
+ingredients, with exact quantities — to `entry.txt` in the output
+directory.
 
-## Run
+## Run it
 
 ```sh
 python3 main.py
 cat /output/entry.txt
 ```
+
+By default, the program writes to `/output/entry.txt`. Set
+`MAKEFUN_OUTPUT_DIR` to write to a different directory.
+
+---
+
+Entered on [make.fun](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557).

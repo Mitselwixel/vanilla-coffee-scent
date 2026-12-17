@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Write a short vanilla-coffee room scent recipe to /output/entry.txt.
+"""Write a short vanilla-coffee room scent recipe to entry.txt.
 
-Stdlib only, offline, deterministic.
+Standard library only, offline and deterministic. The output directory
+defaults to /output and can be overridden with MAKEFUN_OUTPUT_DIR for
+local testing.
 """
 
 import os
@@ -20,23 +22,12 @@ Scent: warm espresso softened by creamy vanilla, cocoa and caramel, lifted by or
 
 
 def main() -> None:
-    text = ENTRY.strip() + "\n"
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        # Probe writability without chmod-ing /output itself.
-        probe = os.path.join(out_dir, ".write-probe")
-        with open(probe, "w", encoding="utf-8") as fh:
-            fh.write("")
-        os.remove(probe)
-    except OSError:
-        out_dir = os.path.join(os.getcwd(), "output")
-        os.makedirs(out_dir, exist_ok=True)
-
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-    os.chmod(out_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY.strip() + "\n")
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 if __name__ == "__main__":
